@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AdaptiveLearn AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    .navbar {
+      background: #1e3a8a;
+      color: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h2 {
+      margin: 0;
+    }
+
+    .navbar span {
+      font-size: 14px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px auto;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      margin-bottom: 5px;
+    }
+
+    .welcome p {
+      color: #666;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      padding: 11px 18px;
+      margin-top: 12px;
+      border-radius: 7px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #output {
+      background: #f8fafc;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 8px;
+      min-height: 80px;
+      white-space: pre-wrap;
+    }
+
+    #history {
+      padding-left: 20px;
+    }
+
+    .feature {
+      padding: 12px;
+      margin: 8px 0;
+      background: #f1f5f9;
+      border-radius: 7px;
+    }
+
+    #quizSection {
+  grid-column: 1 / -1;
+}
+
+#quizResult {
+  margin-top: 15px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h2>🧠 AdaptiveLearn AI</h2>
+    <span>AI-Powered Adaptive Learning</span>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="container">
+
+    <!-- Welcome -->
+    <div class="welcome">
+      <h1>Welcome to AdaptiveLearn AI</h1>
+      <p>
+        Generate study material, practice with quizzes,
+        and improve your weak topics.
+      </p>
+    </div>
+
+    
+      
+
+      <!-- AI Study Generator -->
+      <div class="card">
+        <h2>🤖 AI Study Generator</h2>
+
+        <select id="mode">
+          <option value="Short Notes">Generate Notes</option>
+          <option value="Important Questions">Generate Important Questions</option>
+          <option value="Viva Questions">Generate Viva Questions</option>
+          <option value="MCQs">Generate MCQs</option>
+        </select>
+
+        <textarea
+          id="inputText"
+          placeholder="Enter a topic, e.g. Normalization in DBMS"
+        ></textarea>
+
+        <div class="button-group">
+          <button onclick="generate()">
+            ✨ Generate with AI
+          </button>
+
+          <button onclick="clearText()">
+            Clear
+          </button>
+        </div>
+
+        <h3>📄 AI Output</h3>
+        <div id="output">
+          Your generated content will appear here.
+        </div>
+      </div>
+
+      
+<div id="quizSection" class="card" style="display: none; margin-top: 20px;">
+  <h2>📝 Practice Quiz</h2>
+  <p id="quizTopic"></p>
+
+  <form id="quizForm">
+    <div id="quizQuestions"></div>
+    <button type="submit">Submit Quiz</button>
+  </form>
+
+  <div id="quizResult" aria-live="polite"></div>
+</div>
+
+
+      <!-- Coming Features -->
+      <div class="card">
+        <h2>📊 Learning Analytics</h2>
+
+        <div class="feature">
+          📈 Overall Accuracy:
+          <strong id="overallAccuracy">0%</strong>
+        </div>
+
+        <div class="feature">
+          🎯 Questions Attempted:
+          <strong id="questionsAttempted">0</strong>
+        </div>
+
+        <div class="feature">
+          ⚠️ Weak Topics:
+          <strong id="weakTopics">None</strong>
+        </div>
+
+        <div class="feature">
+  💡 Revision Recommendation:
+  <strong id="revisionRecommendation">No recommendations yet</strong>
+</div>
+
+        <button onclick="showDashboard()">
+          View Performance
+        </button>
+      </div>
+
+      <!-- Adaptive Learning -->
+      <div class="card">
+        <h2>🎯 Adaptive Learning</h2>
+
+        <div class="feature">
+          🧠 Weak topics will be detected from your
+          previous quiz performance.
+        </div>
+
+        <div class="feature">
+          🔄 Question difficulty will adapt according
+          to your performance.
+        </div>
+
+        <div class="feature">
+          💡 Personalized revision recommendations
+          will be generated for you.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- History -->
+    <div class="card" style="margin-top:20px;">
+      <h2>📚 Study History</h2>
+      <ul id="history"></ul>
+    </div>
+
+  </div>
+
+  <!-- Supabase -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+  <!-- Chart.js - we'll use this in the dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Your JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | AdaptiveLearn AI</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+      color: #1e293b;
+    }
+
+    .login-card {
+      width: 90%;
+      max-width: 420px;
+      padding: 32px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(30, 58, 138, 0.12);
+    }
+
+    .logo { text-align: center; font-size: 42px; }
+
+    h1 { text-align: center; color: #1e3a8a; }
+    .subtitle { text-align: center; color: #64748b; }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin-top: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1d4ed8; }
+
+    .secondary {
+      background: white;
+      color: #2563eb;
+      border: 1px solid #2563eb;
+      margin-top: 10px;
+    }
+
+    #message {
+      margin-top: 14px;
+      text-align: center;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <div class="logo">🧠</div>
+    <h1>AdaptiveLearn AI</h1>
+    <p class="subtitle">Your personalized AI learning companion</p>
+
+    <form id="loginForm">
+      <input id="email" type="email"
+             placeholder="Email address" required>
+      <input id="password" type="password"
+             placeholder="Password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <button class="secondary" id="signupButton" type="button">
+      Create an account
+    </button>
+
+    <button class="secondary" id="resetButton" type="button">
+      Forgot password?
+    </button>
+
+    <p id="message" aria-live="polite"></p>
+  </main>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="login.js"></script>
+</body>
+</html>
